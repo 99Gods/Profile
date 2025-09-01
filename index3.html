@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Franklin Kwarteng | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;900&display=swap" rel="stylesheet" />
+<style>
+/* --- Professional Color Palette ---
+    - Primary Blue: #004c7a
+    - Accent Blue: #006b8f
+    - Light Gray: #f5f5f5
+    - Dark Gray Text: #222
+*/
+
+/* Reset and basics */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  scroll-behavior: smooth;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px clamp(20px, 5vw, 40px);
+  border-bottom: 1px solid #e0e0e0;
+  height: 64px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.blue-circle {
+  width: 28px;
+  height: 28px;
+  background: #004c7a;
+  border-radius: 50%;
+}
+
+.name-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.name-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name {
+  font-weight: 400;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  color: #222;
+}
+
+.occupation {
+  font-weight: 300;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  color: #666;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  font-weight: 300;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  color: #222;
+  text-decoration: none;
+  padding: 6px 8px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #004c7a;
+  transition: width 0.3s ease-out;
+}
+
+nav a:hover::after,
+#overview:target ~ header nav a[href="#overview"]::after,
+#skills:target ~ header nav a[href="#skills"]::after,
+#projects:target ~ header nav a[href="#projects"]::after,
+#contact:target ~ header nav a[href="#contact"]::after {
+  width: 100%;
+}
+
+/* New CSS for a pure CSS Hamburger Menu */
+.nav-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: none; /* Hidden by default, shown on mobile */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 101;
+  width: 25px;
+  height: 21px;
+  position: relative;
+}
+
+.menu-icon .icon-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  margin: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+@media (max-width: 870px) {
+  .header-left {
+    flex-grow: 1;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100%;
+    background: #fff;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+  }
+
+  /* When the checkbox is checked, show the nav menu */
+  .menu-toggle:checked ~ .nav-container nav {
+    transform: translateX(0);
+  }
+}
+
+section {
+  background: #fff;
+  padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 40px);
+  max-width: 1100px;
+  margin: 0 auto 80px auto;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+section h2 {
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  color: #111;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#overview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  max-width: none;
+  margin: 30px auto 60px auto;
+  background: #fff;
+  box-shadow: none;
+  border-radius: 0;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+#overview .overview-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+#overview .portrait-container {
+  flex: 1 1 320px;
+  max-width: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#overview .portrait-container img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+#overview .greeting-container {
+  flex: 2 1 600px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+#overview .greeting-container h1 {
+  font-size: clamp(2.5rem, 6vw, 3.4rem);
+  margin-bottom: 20px;
+  font-weight: 300;
+  color: #222;
+  text-transform: capitalize;
+  transition: color 0.3s;
+}
+
+#overview .overview-text {
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.7;
+  color: #666;
+  text-align: center;
+}
+
+#overview .circle-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+#overview .circle-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex-direction: column;
+  text-align: center;
+  padding: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#overview .circle-links a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+#overview .circle-links a:nth-child(1) {
+  background-color: #004c7a;
+}
+#overview .circle-links a:nth-child(2) {
+  background-color: #006b8f;
+}
+#overview .circle-links a:nth-child(3) {
+  background-color: #004c7a;
+}
+#overview .circle-links a:nth-child(4) {
+  background-color: #006b8f;
+}
+
+#skills .skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.skill-item {
+  background: #fafafa;
+  padding: 20px 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 76, 122, 0.1);
+  transition: box-shadow 0.25s ease;
+}
+
+.skill-item:hover {
+  box-shadow: 0 4px 20px rgba(0, 76, 122, 0.2);
+}
+
+.skill-title {
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.skill-bar-bg {
+  background: #ddd;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.skill-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #004c7a 0%, #006b8f 100%);
+  width: 90%; /* Fixed width since JS is removed */
+}
+
+#skills .skill-item:nth-child(1) .skill-bar {
+  width: 35%;
+}
+
+#skills .skill-item:nth-child(2) .skill-bar {
+  width: 35%;
+}
+
+#skills .skill-item:nth-child(3) .skill-bar {
+  width: 85%;
+}
+
+#skills .skill-item:nth-child(4) .skill-bar {
+  width: 85%;
+}
+
+#skills .skill-item:nth-child(5) .skill-bar {
+  width: 60%;
+}
+
+#skills .skill-item:nth-child(6) .skill-bar {
+  width: 90%;
+}
+
+#skills .skill-item:nth-child(7) .skill-bar {
+  width: 89%;
+}
+
+#skills .skill-item:nth-child(8) .skill-bar {
+  width: 35%;
+}
+
+#projects .project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: #fafafa;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 76, 122, 0.1);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  box-shadow: 0 6px 30px rgba(0, 76, 122, 0.2);
+}
+
+.project-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.project-content {
+  padding: 15px 20px 20px 20px;
+}
+
+.project-title {
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.project-description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#contact form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#contact label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+#contact input,
+#contact textarea {
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1.8px solid #ddd;
+  border-radius: 8px;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  border-color: #004c7a;
+  outline: none;
+}
+
+#contact button {
+  background: #004c7a;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#contact button:hover {
+  background: #006b8f;
+}
+
+footer {
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 18px clamp(20px, 5vw, 40px);
+  font-size: 1rem;
+  font-weight: 300;
+  color: #000;
+  gap: 24px;
+  min-height: auto;
+}
+
+footer a {
+  color: #222;
+  font-weight: 300;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #004c7a;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left" aria-label="Site branding">
+    <div class="blue-circle" aria-hidden="true"></div>
+    <a href="#overview" class="name-link" role="link" tabindex="0">
+      <div class="name-title">
+        <div class="name">Franklin Kwarteng</div>
+        <div class="occupation">Network & Power Technician</div>
+      </div>
+    </a>
+  </div>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-controls="main-nav" />
+  <div class="nav-container">
+    <label for="menu-toggle" class="menu-icon" aria-label="Toggle navigation menu">
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </label>
+    <nav role="navigation" aria-label="Primary navigation" id="main-nav">
+      <a href="#overview" role="link" tabindex="0">overview</a>
+      <a href="#skills" role="link" tabindex="0">skills</a>
+      <a href="#projects" role="link" tabindex="0">projects</a>
+      <a href="#contact" role="link" tabindex="0">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="overview-content">
+      <div class="portrait-container">
+        <img src="profile pic.jpg" alt="Franklin Kwarteng" />
+      </div>
+      <div class="greeting-container">
+        <h1 id="greeting-text">Welcome</h1>
+        <p class="overview-text">
+          I am Franklin Kwarteng, a dedicated Computer Engineering graduate specializing in advanced networking and power technician roles. With experience from the Electricity Company of Ghana and Comsys Ghana Limited, I deliver expert solutions in fiber optics, electrical systems, and software skills including Python, C++, and MySQL. Passionate about technological innovation and seamless infrastructure deployment.
+        </p>
+        <div class="circle-links">
+          <a href="#overview" aria-label="Go to Overview">Overview</a>
+          <a href="#skills" aria-label="Go to Skills">Skills</a>
+          <a href="#projects" aria-label="Go to Projects">Projects</a>
+          <a href="#contact" aria-label="Go to Contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="skill-list">
+      <div class="skill-item">
+        <div class="skill-title">Python</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">C++</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">HTML, CSS, JavaScript</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Excel</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">MySQL</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Network Configuration & Fibre Optics</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Electrical Systems & Power Management</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Cloud Basics</div>
+        <div class="skill-bar-bg"><div class="skill-bar"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <div class="project-list">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="ECG Revenue Optimization" class="project-image" />
+        <div class="project-content">
+          <div class="project-title">ECG Revenue Optimization (2023)</div>
+          <div class="project-description">
+            Enhanced smart meter integration and automated billing, boosting ECG’s revenue integrity and reducing fraud cases.
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1453928582365-b6ad33cbcf64?auto=format&fit=crop&w=600&q=80" alt="Comsys Sales Activation" class="project-image" />
+        <div class="project-content">
+          <div class="project-title">Comsys Sales Activation (2025)</div>
+          <div class="project-description">
+            Built an automated online registration and activation portal, optimizing sales workflow and analytics.
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Fibre Optics Deployment" class="project-image" />
+        <div class="project-content">
+          <div class="project-title">Pokuase Fibre Optics Deployment</div>
+          <div class="project-description">
+            Part of the technical team rolling out robust networking for Cedar Estate & Pokuase, vastly improving internet access.
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Remote Data Logger" class="project-image" />
+        <div class="project-content">
+          <div class="project-title">IoT Power Data Logger (2024)</div>
+          <div class="project-description">
+            Designed a remote logger to monitor and transmit grid status with real-time dashboard visualization (Python, IoT hardware).
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?auto=format&fit=crop&w=600&q=80" alt="Network Automation Scripts" class="project-image" />
+        <div class="project-content">
+          <div class="project-title">Network Automation Script Suite (2025)</div>
+          <div class="project-description">
+            Created internal tools for automated network health checks and scheduled reporting (Python/Bash).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Me</h2>
+    <form id="contact-form" autocomplete="off">
+      <label for="user_name">Your Name</label>
+      <input type="text" id="user_name" name="user_name" placeholder="Your Name" required>
+      <label for="user_email">Your Email</label>
+      <input type="email" id="user_email" name="user_email" placeholder="Your Email" required>
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject" placeholder="Email Subject" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div id="form-feedback" style="margin-top: 12px; font-weight: 600;"></div>
+  </section>
+</main>
+
+<footer>
+  <a href="tel:+233 597928858" aria-label="Phone number">
+    <img src="images/phone-icon.png" alt="Phone" width="24" height="24">
+  </a>
+  <a href="mailto:frankkwart.fk@gmail.com" aria-label="Email">
+    <img src="images/email-icon.png" alt="Email" width="24" height="24">
+  </a>
+  <a href="https://x.com/cliffcurt1?s=21" aria-label="LinkedIn profile">
+    <img src="images/linkedin-icon.png" alt="LinkedIn" width="24" height="24">
+  </a>
+  <a href="https://x.com/cliffcurt1?s=21" aria-label="X (Twitter) profile">
+    <img src="images/x-icon.png" alt="X (Twitter)" width="24" height="24">
+  </a>
+</footer>
+
+</body>
+</html>
